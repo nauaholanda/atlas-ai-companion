@@ -189,8 +189,7 @@ Execute the approved implementation plan and deliver a complete, tested, and rev
 Before creating or modifying task files, including `spec.md` and `plan.md`, the agent must:
 
 - Verify the current repository state.
-- Identify the appropriate base branch.
-- Create a dedicated branch for the task.
+- Create the dedicated task branch from `main`.
 - Ensure existing uncommitted changes are preserved.
 
 The branch name should be descriptive and follow the nature of the task.
@@ -283,7 +282,7 @@ The agent must never claim that a validation check passed without executing it s
 
 ### Pull Request
 
-After completing and validating the implementation, the agent must push the task branch and open a pull request in the GitHub repository.
+After completing and validating the implementation, the agent must push the task branch and open a pull request in the GitHub repository with `main` as the base branch.
 
 The pull request must contain a descriptive title and a description covering:
 

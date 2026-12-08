@@ -32,5 +32,6 @@ instructions within their respective scopes.
 ## Git Branches and Commits
 
 - For tasks that change code in `backend/` or `frontend/`, create or switch to a dedicated Git branch before making changes. Follow the [branch management rules](workflow.md#branch-management).
+- Always create task branches from `main` and use `main` as the base branch for pull requests.
 - Always make atomic commits. Each commit must contain one coherent change and leave the repository in a consistent state.
 - Always use Conventional Commits for commit messages. Use `type(scope): description`, with the scope optional.
