@@ -2,11 +2,11 @@
 
 ## Overview
 
-This document defines the workflow that AI agents must follow when implementing tasks in Atlas.
+This workflow applies to tasks that change code in `backend/` or `frontend/`, including any related documentation in the same task. For documentation-only and other tasks without backend or frontend code changes, follow the user's directions. These tasks may stay on the current branch.
 
 The workflow promotes collaborative decision-making, specification-driven development, structured planning, autonomous execution, and continuous documentation.
 
-Every task must go through four phases:
+Tasks covered by this workflow must go through four phases:
 
 1. Specification
 2. Planning
@@ -30,7 +30,7 @@ Each phase has a distinct purpose, responsibilities, expected outputs, and compl
 
 ## Task Artifacts
 
-Each task must have a dedicated directory containing its specification and implementation plan.
+Each task covered by this workflow must have a dedicated directory containing its specification and implementation plan.
 
 ```text
 docs/
@@ -101,8 +101,9 @@ This phase is complete when:
 - Blocking product and behavioral questions are resolved.
 - Acceptance criteria are established.
 - The specification has been reviewed and explicitly approved by the developer.
+- The approved `spec.md` has been committed to the task branch after approval.
 
-The agent must not proceed to the planning phase without approval.
+The agent must finish this phase before starting planning.
 
 ## Phase 2 — Planning
 
@@ -173,8 +174,9 @@ This phase is complete when:
 - The validation strategy is established.
 - Every acceptance criterion from the specification is covered by the plan.
 - The plan has been reviewed and explicitly approved by the developer.
+- The approved `plan.md` has been committed to the task branch after approval.
 
-The agent must not begin implementation without approval.
+The agent must finish this phase before starting implementation.
 
 ## Phase 3 — Implementation
 
@@ -184,7 +186,7 @@ Execute the approved implementation plan and deliver a complete, tested, and rev
 
 ### Branch Management
 
-Before modifying implementation files, the agent must:
+Before creating or modifying task files, including `spec.md` and `plan.md`, the agent must:
 
 - Verify the current repository state.
 - Identify the appropriate base branch.
@@ -202,7 +204,7 @@ Examples:
 
 The approved task artifacts must be included in the task branch.
 
-The agent must never implement a task directly on the main branch.
+The agent must make backend and frontend code changes on the dedicated task branch.
 
 ### Plan Execution
 

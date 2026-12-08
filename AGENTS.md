@@ -15,12 +15,8 @@ instructions within their respective scopes.
 
 ## Development Workflow
 
-All development tasks must follow the workflow defined
-in [workflow.md](workflow.md).
-
-Read this document before starting any development task.
-
-- Follow the [development workflow](workflow.md) for task specifications, implementation plans, validation, and documentation.
+- For tasks that change code in `backend/` or `frontend/`, read and follow [workflow.md](workflow.md) before starting work. This applies to the whole task, including related documentation.
+- For documentation-only and other tasks without backend or frontend code changes, follow the user's directions. These tasks may stay on the current branch.
 - In the task handoff, list the checks you ran, their results, and any checks you could not run.
 
 ## Architecture and Contracts
@@ -35,6 +31,6 @@ Read this document before starting any development task.
 
 ## Git Branches and Commits
 
-- Create or switch to a dedicated Git branch for each task before making changes. Follow the branch management rules in [workflow.md](workflow.md#branch-management).
+- For tasks that change code in `backend/` or `frontend/`, create or switch to a dedicated Git branch before making changes. Follow the [branch management rules](workflow.md#branch-management).
 - Always make atomic commits. Each commit must contain one coherent change and leave the repository in a consistent state.
 - Always use Conventional Commits for commit messages. Use `type(scope): description`, with the scope optional.
