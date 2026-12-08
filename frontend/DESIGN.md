@@ -76,11 +76,10 @@ These values are initial implementation recommendations, not fixed measurements 
 
 ### Application shell
 
-- Maintain a consistent application background and a lightweight header across the application.
-- Position the `ATLAS.` wordmark at the upper left, using a bold uppercase treatment and preserving the final period.
-- Optional contextual labels may appear beside the wordmark in a smaller, muted style.
-- Supporting header content should remain visually subordinate and may be aligned to the right.
-- The header should not require a separate colored surface, heavy border, or shadow.
+- Inset the shared header and content by 16px on all sides. Start the main content area below the header with 8px of top padding.
+- Place the bold 24px `ATLAS.` wordmark at the upper left in the main text color. Place an optional uppercase page subtitle immediately beside it.
+- Place `EXPLORE - PLAN - LIVE` at the upper right. Use the same muted text color and 14px size for the tagline and subtitle. When the header is too narrow, allow the tagline to move onto a second row while keeping it right-aligned.
+- Use the application background behind the header.
 
 ### Content composition
 
@@ -177,6 +176,7 @@ Visual consistency must not come at the expense of usability.
 
 - Centralize colors, typography, spacing, and corner radii as design tokens.
 - Build shared components for recurring interface patterns.
+- Use the root layout’s `@subtitle` slot for route subtitles. For a route without a subtitle, return an empty matching slot page to clear a previous subtitle during client navigation.
 - Reuse existing tokens and components before introducing new ones.
 - Avoid hardcoded visual values and unnecessary one-off component variants.
 - Keep page-specific layout and behavior in the corresponding page specifications, not in this document.

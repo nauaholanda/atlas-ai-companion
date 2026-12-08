@@ -21,29 +21,35 @@ Use the Next.js root layout to render one shared header and main content landmar
 
 ### S1 — Implement and verify the shared layout
 
-- Status is PENDING.
+- Status is COMPLETED.
 - Area is the Next.js frontend. There are no dependencies or parallel implementation steps.
 - Add the shared header, subtitle slot, and main landmark. Replace the home placeholder with a centered `Welcome to Atlas` heading. Apply centering only to home page content.
 - Run `npm run lint` and `npm run build` in `frontend/`.
 - Check the home page in a browser at 320px and 1440px. Verify header text and alignment, centering of the welcome heading, computed spacing and type sizes, contrast, and absence of horizontal overflow. Use a temporary titled route in a disposable checkout to verify subtitle alignment, wrapping, and clearing after client navigation. Check that an unknown URL returns a 404.
 
-### S2 — Update the design guide and prepare the pull request
+Next.js strict route matching rejected the catch-all subtitle slot because the application only has a home route. The shared fallback renders nothing on full loads, and a matching empty subtitle page clears the slot during client navigation. Temporary titled and untitled routes verified this behavior without adding application routes. Chrome measured supporting text contrast at approximately 5.39:1.
 
-- Status is PENDING.
+### S2 — Update the design guide
+
+- Status is COMPLETED.
 - Area is frontend documentation. This step depends on S1 and cannot run in parallel with it.
 - Document the verified shell behavior in `frontend/DESIGN.md` and record check results here.
-- Review the complete diff, commit the changes, and open a pull request against `main` from `feat/atlas-pages-layout`.
+- Reviewed the complete diff and verified that the design guide matches the implementation.
 
 ## Acceptance criteria
 
-- [ ] Home renders one `ATLAS.` wordmark and the exact tagline. A route can supply a subtitle through the shared shell (S1).
-- [ ] Home renders `Welcome to Atlas` centered horizontally and vertically in the content area (S1).
-- [ ] Narrow and wide layouts have a 16px outer inset and 8px of top padding on the content (S1).
-- [ ] The wordmark and subtitle stay grouped. The right-aligned tagline can wrap without horizontal scrolling (S1).
-- [ ] The wordmark uses the foreground token, and both supporting labels share type size and meet the design guide’s contrast requirement (S1).
+- [x] Home renders one `ATLAS.` wordmark and the exact tagline. A route can supply a subtitle through the shared shell (S1).
+- [x] Home renders `Welcome to Atlas` centered horizontally and vertically in the content area (S1).
+- [x] Narrow and wide layouts have a 16px outer inset and 8px of top padding on the content (S1).
+- [x] The wordmark and subtitle stay grouped. The right-aligned tagline can wrap without horizontal scrolling (S1).
+- [x] The wordmark uses the foreground token, and both supporting labels share type size and meet the design guide’s contrast requirement (S1).
 
 ## Final validation
 
-- [ ] Frontend lint and production build pass.
-- [ ] Browser checks pass at both viewport sizes.
-- [ ] The design guide and pull request reflect the verified behavior.
+- [x] Frontend lint and production build pass.
+- [x] Browser checks pass at 320 × 720 and 1440 × 900 in Chrome, including a direct request for an unknown route returning 404.
+- [x] The design guide reflects the verified behavior.
+
+## Pull request
+
+Open against `main` from `feat/atlas-pages-layout` with the validation results above.
