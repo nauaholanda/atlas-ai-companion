@@ -40,7 +40,7 @@ docs/
         └── plan.md
 ```
 
-The task name must be descriptive and use kebab-case.
+Use `<number>_<short-name>` for each new task directory. Start the repository-wide sequence at `01`, increment the identifier by one for each new task, and use at least two digits. Use a short, descriptive kebab-case name and omit the `atlas-` prefix. For example, use `docs/tasks/01_shadcn-dependency/` for the first task and `docs/tasks/02_pages-layout/` for the next.
 
 The specification defines what must be implemented, while the plan defines how it will be implemented.
 
@@ -192,14 +192,14 @@ Before creating or modifying task files, including `spec.md` and `plan.md`, the 
 - Create the dedicated task branch from `main`.
 - Ensure existing uncommitted changes are preserved.
 
-The branch name should be descriptive and follow the nature of the task.
+Use `<type>/<task-name>` for the branch. Choose a type that reflects the change and use the same numbered name as the task directory.
 
 Examples:
 
-- `feat/landing-page`
-- `feat/planning-wizard`
-- `fix/chat-streaming`
-- `refactor/agent-state`
+- `feat/01_shadcn-dependency`
+- `feat/02_pages-layout`
+- `fix/03_chat-streaming`
+- `refactor/04_agent-state`
 
 The approved task artifacts must be included in the task branch.
 
