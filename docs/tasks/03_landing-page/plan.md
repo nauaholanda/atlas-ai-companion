@@ -8,7 +8,7 @@ Use Next.js App Router pages within the existing Atlas shell. Keep both pages as
 
 ## S1 — Landing page and workspace destination
 
-- **Status** PENDING
+- **Status** COMPLETED
 - **Area** Frontend
 - **Dependencies** None
 - **Parallel work** The two page components can be edited independently. Verify navigation after both are in place and commit them together so the CTA ships with its destination.
@@ -24,11 +24,19 @@ Use Next.js App Router pages within the existing Atlas shell. Keep both pages as
 - Run `npm run lint` and `npm run build` from `frontend/` and review the diff for unrelated changes.
 - Inspect both routes in a browser at narrow and wide widths against `frontend/DESIGN.md`. Verify copy, centering, wrapping, horizontal overflow, text contrast, and CTA colors and focus. Confirm the CTA reaches `/workspace` by click and keyboard and that a direct visit renders the same message.
 
+### Results
+
+- `npm run lint` passed. `npm run build` passed on Node.js 26.2.0 with a fresh build cache and loopback access for Turbopack. The build generated static pages for `/` and `/workspace`.
+- Chrome checks passed at 320 × 640 and 905 × 534. The layout, copy, contrast, primary CTA color, and visible keyboard focus matched the requirements. The CTA reached the placeholder by keyboard and mouse, and direct visits rendered the same centered message.
+- `git diff --check` passed. The route additions use the existing shared header, color tokens, and subtitle conventions.
+
 ## S2 — Documentation and draft pull request
 
-- **Status** PENDING
+- **Status** IN_PROGRESS
 - **Area** Documentation
 - **Dependencies** S1
 - **Parallel work** None
 
 Record validation results here and update permanent documentation if implementation changes an existing convention. Push the task branch and open a draft pull request targeting `main`.
+
+The implementation follows the current design and architecture guides. It has no impact on shared API contracts or workspace behavior beyond the temporary placeholder described in the specification.
