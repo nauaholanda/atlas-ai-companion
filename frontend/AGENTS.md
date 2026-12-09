@@ -14,6 +14,8 @@
 
 Follow [DESIGN.md](DESIGN.md) for navigation, page behavior, and design conventions.
 
+For UI component changes, reuse Atlas’s existing shadcn/ui components where they fit and follow `DESIGN.md` when composing or customizing them.
+
 ## API Contracts
 
 Use the [shared contracts](../docs/contracts/) for backend request, response, and streaming event definitions.
