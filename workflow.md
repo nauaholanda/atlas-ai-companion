@@ -6,12 +6,13 @@ This workflow applies to tasks that change code in `backend/` or `frontend/`, in
 
 The workflow promotes collaborative decision-making, specification-driven development, structured planning, autonomous execution, and continuous documentation.
 
-Tasks covered by this workflow must go through four phases:
+Tasks covered by this workflow must go through five phases:
 
 1. Specification
 2. Planning
 3. Implementation
 4. Documentation
+5. Refinement
 
 Each phase has a distinct purpose, responsibilities, expected outputs, and completion criteria.
 
@@ -45,6 +46,8 @@ Use `<number>_<short-name>` for each new task directory. Start the repository-wi
 The specification defines what must be implemented, while the plan defines how it will be implemented.
 
 These files must be maintained throughout the task lifecycle and provide traceability between the original requirements, technical decisions, and final implementation.
+
+Record approved refinements in `docs/<task-name>/refinement.md` using the same numbered task name.
 
 ## Phase 1 — Specification
 
@@ -280,23 +283,6 @@ The agent must report checks that could not be executed, including the reason an
 
 The agent must never claim that a validation check passed without executing it successfully.
 
-### Pull Request
-
-After completing and validating the implementation, the agent must push the task branch and open a pull request in the GitHub repository with `main` as the base branch.
-
-The pull request must contain a descriptive title and a description covering:
-
-- Context and motivation.
-- Summary of implemented changes.
-- References to the specification and implementation plan.
-- Relevant technical decisions.
-- Validation and testing results.
-- Known limitations or remaining issues.
-
-The agent must not merge its own pull request.
-
-If GitHub access or the required permissions are unavailable, the agent must report the blocker and provide the proposed pull request title and description.
-
 ### Completion Criteria
 
 This phase is complete when:
@@ -305,7 +291,6 @@ This phase is complete when:
 - All acceptance criteria are verified.
 - Implementation steps and validation results are recorded.
 - The changes are organized into atomic commits.
-- A pull request has been opened in the repository.
 
 ## Phase 4 — Documentation
 
@@ -317,7 +302,7 @@ Ensure that relevant project knowledge remains accurate, consistent, and accessi
 
 The agent must review the completed implementation, specification, plan, and technical decisions to identify documentation that must be created or updated.
 
-Documentation must reflect the final implementation rather than initial assumptions or abandoned approaches.
+Documentation must reflect the implementation presented for refinement.
 
 Depending on the task, the agent must review and update:
 
@@ -359,18 +344,70 @@ Routine implementation details do not require individual decision records.
 
 Task specifications and plans provide historical context, while permanent project documentation describes the current state of the system.
 
+### Draft Pull Request
+
+After committing the documentation changes, the agent must push the task branch and create a draft pull request in the GitHub repository with `main` as the base branch. Keep the pull request in draft until the developer gives overall task approval in the refinement phase.
+
+The draft pull request must contain a descriptive title and a description covering:
+
+- Context and motivation.
+- Summary of implemented changes.
+- References to the specification and implementation plan.
+- Relevant technical decisions.
+- Validation and testing results.
+- Known limitations or remaining issues.
+
+If GitHub access or the required permissions are unavailable, the agent must report the blocker and provide the proposed pull request title and description.
+
 ### Completion Criteria
 
 This phase is complete when:
 
-- Relevant documentation reflects the final implementation.
+- Relevant documentation reflects the implementation presented for refinement.
 - Significant technical decisions are recorded.
 - Outdated or conflicting information is resolved.
 - Documentation changes are committed to the task branch.
-- The existing pull request includes the documentation changes.
-- The pull request description reflects the final state of the task.
+- The draft pull request includes the documentation commits.
+- The draft pull request title and description reflect the current state of the task.
 
-The task is then ready for final human review.
+## Phase 5 — Refinement
+
+### Objective
+
+Give the developer an opportunity to review the implementation, request adjustments, and approve the overall task before the pull request is marked ready for review.
+
+### Adjustment Review and Approval
+
+The agent must present the current result, ask for overall task approval, and actively invite the developer to request adjustments. For each requested adjustment, the agent must implement it, run the relevant checks, and present the result for review. Keep the adjustment uncommitted until the developer approves it.
+
+An adjustment presented for review is approved when the developer confirms that it is satisfactory, moves on to discussing another adjustment, or approves the overall task.
+
+### Recording and Committing Adjustments
+
+For each approved adjustment, the agent must:
+
+1. Append one line to `docs/<task-name>/refinement.md`, creating the file on the first approved adjustment. Use the format `<short-name>: <change-summary-with-before-and-after>`.
+2. Review the documentation for anything affected by the adjustment and update it where needed.
+3. Make one atomic commit containing the adjustment's code changes, its new refinement entry, and any related documentation updates. Push the commit to the task branch.
+4. Check the draft pull request title and description and update them if the adjustment affects either.
+
+Example entries follow.
+
+```text
+Header top padding: increased from 4px to 8px.
+Card X background color: changed from #000000 to #ff0000.
+Content text: the entire sentence was reformulated from "<old-text>" to "<new-text>".
+```
+
+### Completion Criteria
+
+This phase is complete when:
+
+- The developer has approved the overall task.
+- All approved adjustments are recorded and committed, and the draft pull request reflects those commits.
+- The agent has marked the draft pull request ready for review after overall approval and after publishing any remaining approved adjustments.
+
+The agent must not merge its own pull request. If GitHub access or the required permissions are unavailable, the agent must report the blocker.
 
 ## Plan Template
 
@@ -482,13 +519,14 @@ Record approved changes to the original plan.
 
 ## Workflow Summary
 
-| Phase          | Agent Role                           | Output                                           | Approval             |
-| -------------- | ------------------------------------ | ------------------------------------------------ | -------------------- |
-| Specification  | Product and problem-solving partner  | `spec.md`                                        | Required             |
-| Planning       | Technical collaborator and architect | `plan.md`                                        | Required             |
-| Implementation | Software engineer                    | Tested implementation, commits, and pull request | Plan deviations only |
-| Documentation  | Knowledge maintainer                 | Updated project documentation                    | Final PR review      |
+| Phase          | Agent Role                           | Output                                                | Approval                              |
+| -------------- | ------------------------------------ | ----------------------------------------------------- | ------------------------------------- |
+| Specification  | Product and problem-solving partner  | `spec.md`                                             | Required                              |
+| Planning       | Technical collaborator and architect | `plan.md`                                             | Required                              |
+| Implementation | Software engineer                    | Tested implementation and atomic commits              | Significant plan deviations only      |
+| Documentation  | Knowledge maintainer                 | Documentation commits and a draft pull request        |                                       |
+| Refinement     | Implementation and review partner    | Approved adjustment commits and a PR ready for review | Per adjustment and for the whole task |
 
 The agent is expected to be proactive during discovery, collaborative during decision-making, autonomous during approved execution, and thorough during documentation.
 
-A task is considered delivered when all four phases are completed and the pull request is ready for human review. It is considered accepted when the developer reviews and merges the pull request.
+A task is considered delivered when all five phases are complete and the pull request is ready for review. It is considered accepted when the developer reviews and merges the pull request.
