@@ -32,7 +32,7 @@ Use Next.js App Router pages within the existing Atlas shell. Keep both pages as
 
 ## S2 — Documentation and draft pull request
 
-- **Status** IN_PROGRESS
+- **Status** COMPLETED
 - **Area** Documentation
 - **Dependencies** S1
 - **Parallel work** None
@@ -40,3 +40,5 @@ Use Next.js App Router pages within the existing Atlas shell. Keep both pages as
 Record validation results here and update permanent documentation if implementation changes an existing convention. Push the task branch and open a draft pull request targeting `main`.
 
 The implementation follows the current design and architecture guides. It has no impact on shared API contracts or workspace behavior beyond the temporary placeholder described in the specification.
+
+[Draft pull request #5](https://github.com/nauaholanda/atlas-ai-companion/pull/5) targets `main`.
