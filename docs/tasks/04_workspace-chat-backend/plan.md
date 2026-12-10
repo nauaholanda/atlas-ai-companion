@@ -68,13 +68,14 @@ The wizard can send a starting plan through the first chat request. A backend wi
 
 ### S1 — Define the request contract and backend schemas
 
-- **Status** PENDING
+- **Status** COMPLETED
 - **Area** Shared contracts and backend
 - **Dependencies** None
 - **Parallel work** None
 - Document the request and response for `POST /workspace/chat` in `docs/contracts/workspace_chat.md`. Define the two message roles, the five plan keys, the status enum, validation responses, and the reference to the SSE contract. Specify the allowed `field` values for SSE plan updates.
 - Add matching Pydantic models in `schemas/`. Translate HTTP messages to LangChain message objects at the endpoint boundary. Accept valid conversation history and reject empty or blank messages, unsupported roles, a final assistant message, and invalid plan shapes before starting the graph.
 - **Validation** Compare schema examples to the approved spec and check valid and invalid request bodies against the models.
+- **Result** Valid request and four invalid message cases verified against the schemas.
 
 ### S2 — Apply plan edits and publish plan events
 

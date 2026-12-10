@@ -18,7 +18,7 @@ event: <event-name>\ndata:<event-data>\n\n
 | --- | --- | --- |
 | `on_tool_start` | The model called a tool and the call is processing. | `tool_name` (string), `call_id` (string) |
 | `on_tool_end` | A previously started tool call has finished processing. | `tool_name` (string), `call_id` (string) |
-| `on_plan_update` | The model detected a change in the plan state. | `field` (string), `status` (one of `DECIDED`, `TBD`, `EXPLORING`), `value` (string) |
+| `on_plan_update` | The model detected a change in the plan state. | `field` (one of `destination`, `experiences`, `period`, `transport`, `budget`), `status` (one of `DECIDED`, `TBD`, `EXPLORING`), `value` (string) |
 | `on_chat_model_stream` | The model produced an assistant response token. | `chunk` (string) |
 | `done` | The turn completed successfully and all preceding events have been sent. | Empty object `{}` |
 | `error` | The backend reports a failure that ends the turn. Reserved for explicit runtime error handling. | `message` (user-facing string) |
