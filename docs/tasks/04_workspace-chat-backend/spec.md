@@ -1,6 +1,6 @@
 # Workspace chat backend specification
 
-Status is draft for review.
+Status is approved.
 
 ## Overview
 
@@ -11,6 +11,8 @@ Add `POST /workspace/chat` to handle one travel-planning turn. A message can cha
 This task covers the FastAPI endpoint, the LangGraph chat graph, the Tavily integration, and the shared request and streaming contracts. Workspace UI implementation and durable conversation storage are outside the proposed v1 scope. The frontend supplies the conversation and plan snapshot on each request.
 
 Atlas v1 helps plan trips to destinations in Brazil. Destination recommendations and plan updates must stay within Brazil.
+
+The first deployment is internal. Automated retries and application-level recovery from runtime errors are outside the v1 scope.
 
 ## Endpoint
 
@@ -57,9 +59,9 @@ The following formats apply to the display string carried by the request and pla
 | --- | --- |
 | `destination` | An explicitly chosen Brazilian city is `DECIDED` and displays as `City - UF`, using the state's two-letter abbreviation, for example `Fortaleza - CE`. While the user is choosing, use `EXPLORING` and allow multiple Brazilian destinations in the value. |
 | `period` | Use `DECIDED` only when the user has settled on both start and end dates. Display them as `mm/dd/yyyy to mm/dd/yyyy`, for example `07/01/2027 to 07/30/2027`. Keep flexible or incomplete dates `EXPLORING` with a concise description such as `July 2027, 30 days`. |
-| `experiences` | Display one activity by itself, two as `A and B`, and three or more with commas and `and` before the final item, for example `Museum visit, beach walk and boat tour`. Adding an activity preserves existing selections. |
-| `transport` | Use `DECIDED` only when the user has settled on the mode, travel date, and company. Display `Mode - mm/dd/yyyy - Company name`, for example `Bus - 07/01/2027 - Example Bus Company`. Keep tentative or incomplete selections `EXPLORING`. |
-| `budget` | The value is a display string. Formatting and the threshold for `DECIDED` are open. |
+| `experiences` | Use `DECIDED` when the user expresses a clear intention to do all listed activities. Use `EXPLORING` when any listed activity is tentative. Display all activities in one comma-separated list, for example `Museum visit, beach walk, boat tour`. Status applies to the whole list. Adding an activity preserves existing selections. |
+| `transport` | Track only the outbound leg. Use `DECIDED` only when the user has settled on its mode, travel date, and company. Display `Mode - mm/dd/yyyy - Company name`, for example `Bus - 07/01/2027 - Example Bus Company`. Keep tentative or incomplete selections `EXPLORING`. |
+| `budget` | Use `DECIDED` when the user commits to a budget or spending limit. Use `EXPLORING` when the user is considering one or expresses doubt. Preserve the amount, currency, and any stated qualifier in the display string. |
 
 A cleared field uses `TBD` with an empty string under the current draft default.
 
@@ -71,10 +73,21 @@ A cleared field uses `TBD` with an empty string under the current draft default.
 | “I’m picking between Fortaleza and Recife.” | Set `destination` to `EXPLORING` with both cities in the value. |
 | “Sometime in July 2027 for around 30 days.” | Set `period` to `EXPLORING` with a short description of the flexible timing. |
 | “Let’s fly on July 1, 2027. I still need to pick an airline.” | Set `transport` to `EXPLORING` because the company is open. |
+| “Let’s take the bus back on July 30, 2027.” | Leave the outbound `transport` field unchanged. |
 | “Clear the destination. I’ll choose it later.” | Set `destination` to `TBD` with an empty value. |
 | “Add a boat tour too.” | Replace the `experiences` value with the full selection, preserving already selected activities. |
+| “I want to do the boat tour.” | Record the boat tour as a confirmed choice. When the whole selection is firm, set `experiences` to `DECIDED`. |
+| “I was thinking about a boat tour.” | Record the activity under consideration and set `experiences` to `EXPLORING`. |
+| “Keep the trip under R$3,000.” | Set `budget` to `DECIDED` with value `Under R$3,000`. |
+| “I’m thinking around R$3,000, but I’m not sure.” | Set `budget` to `EXPLORING` with value `Around R$3,000`. |
 
 If a reference is ambiguous, preserve the affected field and let the assistant ask for clarification. If the user repeats the value and status already in the plan, emit zero updates for that field.
+
+## Search and sources
+
+Use Tavily when the user asks for a lookup or when current information is needed to answer or make recommendations. Allow up to three Tavily invocations across the entire turn. This allows the assistant to look up the answer first and then research recommendations. Once the limit is reached, the assistant completes the reply using the information already available.
+
+When usable source links are available for information used in the reply, append an **Information sources** section at the end of the assistant response. List each source as a bullet with its title linked to its URL.
 
 ## Streaming
 
@@ -85,8 +98,10 @@ The endpoint consumes `graph.astream_events(..., version="v2")` and serializes s
 | `on_plan_update`                  | A custom event from **Stream plan updates** carrying `field`, `status`, and `value`.                            |
 | `on_tool_start` and `on_tool_end` | Tavily invocation lifecycle. Both events carry the same `tool_name` and `call_id` for an individual invocation. |
 | `on_chat_model_stream`            | Visible assistant text, with whitespace preserved and chunk order maintained.                                   |
+| `done` | Successful completion of the entire turn, after both branches and all other public events finish. |
+| `error` | Terminal failure event defined in the shared contract for use when explicit error handling is added. |
 
-Extraction output, tool arguments, tool results, and internal LangGraph events stay on the backend. For a recoverable Tavily failure, the tool activity ends and the assistant can explain what it could not verify. On client disconnect, stop processing the turn where possible.
+Extraction output, tool arguments, tool results, and internal LangGraph events stay on the backend. A v1 stream may end before `done` if processing is interrupted. On client disconnect, stop processing the turn where possible.
 
 ## Acceptance criteria
 
@@ -94,16 +109,12 @@ Extraction output, tool arguments, tool results, and internal LangGraph events s
 - [ ] The decision model receives the current plan and at most four recent messages. The latest user message is the source of plan edits.
 - [ ] A turn that changes multiple fields emits one event per changed field. Ambiguous and repeated values produce no corresponding field update.
 - [ ] Destination recommendations and updates cover Brazilian destinations. A decided destination displays as `City - UF`, and an exploring destination can contain multiple options.
-- [ ] A period becomes `DECIDED` only with firm start and end dates, and transport becomes `DECIDED` only with a firm mode, date, and company. Both use the specified date format in their decided values.
-- [ ] Experience values format correctly for one, two, and three or more activities. An appended activity preserves existing selections.
+- [ ] A period becomes `DECIDED` only with firm start and end dates, and transport becomes `DECIDED` only with a firm outbound mode, date, and company. Both use the specified date format in their decided values. Return travel does not change the outbound transport field.
+- [ ] Experiences display as one comma-separated list with a single status. A mix of firm and tentative activities displays both and uses `EXPLORING`. An appended activity preserves existing selections.
+- [ ] Confident selections of experiences or budget can produce `DECIDED`. Tentative choices stay `EXPLORING`.
 - [ ] The assistant receives the updated plan. A plan event can reach the client while a deliberately delayed assistant reply is still pending.
 - [ ] A turn without plan changes can still stream a reply. Clients can consume valid streams with plan events before or after the first reply chunk.
-- [ ] A Tavily call produces paired start and end events with the same invocation ID. The assistant receives the result and can continue after a recoverable search failure.
+- [ ] A successful Tavily call produces paired start and end events with the same invocation ID and gives the result to the assistant.
+- [ ] A turn executes at most three Tavily calls, even if the assistant requests more. A reply based on search results ends with titled source links when usable URLs are available.
+- [ ] A successful stream emits `done` exactly once and only after all plan, tool, and reply events have been sent.
 - [ ] The SSE payloads expose only supported fields. The reply text preserves chunk order and whitespace.
-
-## Open decisions
-
-1. **Remaining plan rules.** Decide when `experiences` becomes `DECIDED`, how to display it when some activities are tentative, and what counts as a decided `budget`. The transport display format describes one leg. Confirm whether v1 should track a return journey or multiple legs in that field.
-2. **Search policy.** The proposed default is to search on request or when the answer depends on current facts, include source links in replies that use search, and allow one Tavily call per turn. Decide if recommendations should trigger search by default or if the assistant should be able to make a follow-up search. Either option can improve coverage and add latency.
-3. **Stream completion and recovery.** The current contract defines four events and leaves completion implicit. The proposed default adds explicit `done` and `error` terminal events so the client can distinguish a successful turn from an interrupted one. On failure, keep plan updates already received and mark a partial reply as incomplete. This requires agreement on the shared contract and the retry behavior.
-4. **Workspace access and state.** The proposed default is client-owned state and one active turn per workspace. Confirm whether the first release will use an internal deployment or a public endpoint. A public release needs an access and usage policy because each request can incur model and search costs.
