@@ -1,6 +1,6 @@
 # Implementation plan for the workspace chat backend
 
-Status is draft for review.
+Status is approved.
 
 [Approved specification](./spec.md) · [SSE contract](../../contracts/events_streaming.md)
 
