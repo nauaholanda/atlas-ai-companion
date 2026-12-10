@@ -79,37 +79,40 @@ The wizard can send a starting plan through the first chat request. A backend wi
 
 ### S2 — Apply plan edits and publish plan events
 
-- **Status** PENDING
+- **Status** COMPLETED
 - **Area** Backend
 - **Dependencies** S1
 - **Parallel work** S3 after the graph state keys and node interfaces are defined
 - Give the extractor the plan snapshot and at most four recent messages. Apply only changes supported by the final user message. Normalize decided dates and outbound transport, render experience lists as comma-separated text, and validate Brazilian city and UF pairs with the local lookup.
 - Compare the normalized fields with the request snapshot. Store the updated plan and changed fields before the graph fans out. The plan event node dispatches a custom event for each changed field and leaves the plan state untouched.
 - **Validation** Use scripted model output to cover zero and multiple updates, repeated values, ambiguous and foreign destinations, flexible periods, mixed activities, firm and tentative budgets, incomplete transport, and return travel.
+- **Result** Verified normalized destination, dates, outbound transport, and experience values, along with flexible fields, invalid edits, and no-op updates.
 
 ### S3 — Implement the assistant and bounded Tavily loop
 
-- **Status** PENDING
+- **Status** COMPLETED
 - **Area** Backend
 - **Dependencies** S1
 - **Parallel work** S2
 - Define the assistant and search tool around the providers injected into the graph factory. Pass the updated plan and conversation into the assistant prompt, with instructions for Brazilian destinations, when to search, and how to include sources.
 - Route tool calls to the Tavily node, pass tool results back as tool messages, and count invocations before launching them. Enforce the cap in backend code even if the model asks for additional calls. Hand the accumulated results to a tool-free assistant call when the budget is exhausted.
 - **Validation** Simulate a direct reply, lookup plus follow-up recommendation, and requests for more than three searches. Verify the assistant sees the updated plan, receives the tool results, and includes titled source links at the end when sources are used.
+- **Result** Verified real graph routing with scripted model and tool responses, matched tool events, and enforced the three-search cap.
 
 ### S4 — Wire the graph to the streaming endpoint
 
-- **Status** PENDING
+- **Status** COMPLETED
 - **Area** Backend
 - **Dependencies** S2, S3
 - **Parallel work** None
 - Compile the state graph with two outgoing edges from **Update plan**. Wire the lazy provider lifecycle through `get_workspace_chat_graph()` and open the stream on the validated POST route. Convert plan custom events, Tavily lifecycle events, and visible assistant text to public SSE frames. Preserve chunk whitespace and use the same invocation ID for each tool start and end pair.
 - Emit `done` after normal exhaustion of the graph event iterator. Close the iterator on cancellation and allow runtime failures to terminate the stream under the v1 contract.
 - **Validation** Verify real graph event mappings with fake providers, then exercise the HTTP route. Gate the assistant in a test and assert that the plan event arrives before the assistant is released. Test a valid interleaving with reply text first, clean completion, and error or disconnect before completion.
+- **Result** Verified the HTTP route, UTF-8 framing, parallel event delivery, both event orders, and interruption before completion.
 
 ### S5 — Verify and document the integrated backend
 
-- **Status** PENDING
+- **Status** IN_PROGRESS
 - **Area** Backend and documentation
 - **Dependencies** S4
 - **Parallel work** None
