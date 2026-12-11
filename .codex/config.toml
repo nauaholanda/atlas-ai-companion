@@ -1,0 +1,14 @@
+default_permissions = "atlas-edit"
+
+[permissions.atlas-edit]
+extends = ":workspace"
+
+[permissions.atlas-edit.filesystem]
+glob_scan_max_depth = 4
+
+[permissions.atlas-edit.filesystem.":workspace_roots"]
+"backend/.env" = "deny"
+"**/*.env" = "deny"
+"**/.env.local" = "deny"
+"**/.env.*.local" = "deny"
+"**/.env.production" = "deny"
