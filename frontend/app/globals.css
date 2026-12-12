@@ -195,6 +195,69 @@
     animation: workspace-message-in 180ms ease-out both;
   }
 
+  .workspace-markdown {
+    display: grid;
+    gap: 0.75em;
+    min-inline-size: 0;
+  }
+
+  .workspace-markdown h3,
+  .workspace-markdown h4 {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .workspace-markdown h3 {
+    font-size: 1.125em;
+  }
+
+  .workspace-markdown ul,
+  .workspace-markdown ol {
+    padding-inline-start: 1.4em;
+  }
+
+  .workspace-markdown ul {
+    list-style: disc;
+  }
+
+  .workspace-markdown ol {
+    list-style: decimal;
+  }
+
+  .workspace-markdown li + li {
+    margin-block-start: 0.3em;
+  }
+
+  .workspace-markdown a {
+    color: var(--workspace-highlight);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .workspace-markdown blockquote {
+    border-inline-start: 2px solid var(--workspace-divider);
+    padding-inline-start: 0.75em;
+    color: var(--workspace-muted);
+  }
+
+  .workspace-markdown code {
+    border-radius: var(--radius-sm);
+    padding-inline: 0.2em;
+    background: var(--surface);
+    font-size: 0.875em;
+  }
+
+  .workspace-markdown pre {
+    border-radius: var(--radius-md);
+    padding: 0.75em;
+    background: var(--surface);
+    white-space: pre-wrap;
+  }
+
+  .workspace-markdown pre code {
+    padding: 0;
+  }
+
   .workspace-highlight {
     color: var(--workspace-highlight);
   }

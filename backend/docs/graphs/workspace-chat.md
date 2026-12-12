@@ -46,7 +46,7 @@ Dispatches one custom LangChain event named `on_plan_update` per change. The pay
 
 ### `assistant` (`run_assistant()`)
 
-Sends the updated plan and accumulated conversation to `gpt-4o-mini`. The assistant is instructed to stay within the Brazil travel scope, clarify ambiguous plan changes, and search when the user requests a lookup or current information is needed. It uses the language of the latest user message unless the user explicitly requests another language. That rule also applies after tool calls. When the assistant uses search sources with usable URLs, it is instructed to close with an **Information sources** list using the returned titles and links.
+Sends the updated plan and accumulated conversation to `gpt-4o-mini`. The assistant is instructed to stay within the Brazil travel scope, clarify ambiguous plan changes, and search when the user requests a lookup or current information is needed. It uses the language of the latest user message unless the user explicitly requests another language. That rule also applies after tool calls. The prompt requests Markdown. When the assistant uses search sources with usable URLs, it is instructed to close with an **Information sources** list using the returned titles and links.
 
 The assistant has Tavily available while the search count is below three. The model is configured for sequential tool calls. Once the count reaches three, the assistant uses the base model with no tools available and finishes with the context already collected. `route_assistant()` goes to `tools` when the latest assistant message contains tool calls and ends the branch when it has a reply.
 

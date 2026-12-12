@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import AssistantReply from "./assistant-reply";
 import { emptyPlan, streamChat, type ChatMessage } from "./chat-stream";
 import StayPlan from "./stay-plan";
 
@@ -197,7 +198,7 @@ export default function WorkspaceView() {
                   {turn.items.map((item) => item.kind === "tool" ? (
                     <ToolActivity key={`tool-${item.id}`} tool={item} isActive={isBusy && index === turns.length - 1} />
                   ) : (
-                    <p className="workspace-message" key="reply"><span className="sr-only">Atlas: </span>{item.text}</p>
+                    <AssistantReply key="reply" text={item.text} />
                   ))}
                   {turn.error && <p className="workspace-message workspace-muted" role="alert">{turn.error}</p>}
                 </div>

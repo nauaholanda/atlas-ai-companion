@@ -4,7 +4,7 @@ Open `/workspace` through **Plan your next stay** on the home page. Atlas greets
 
 The desktop workspace gives chat three quarters of the width and the stay plan one quarter. On narrow screens, the plan sits below chat and the composer stays pinned to the viewport while the traveler reads either section. Messages scroll within the chat panel. A down arrow returns the reader to the latest message after they scroll up.
 
-Atlas shows when it is working, displays web search progress, and reveals its answer as text arrives. Plan fields move among **Decided**, **Exploring**, and **To be decided** as updates arrive. Each group counts its fields out of five. The [plan status rules](./status-rules.md) describe when a field changes groups.
+Atlas shows when it is working, displays web search progress, and formats its answer as Markdown as text arrives. Plan fields move among **Decided**, **Exploring**, and **To be decided** as updates arrive. Each group counts its fields out of five. The [plan status rules](./status-rules.md) describe when a field changes groups.
 
 Sending and **Plan another stay** are disabled during an active turn. If Atlas cannot finish, the workspace keeps the chat and plan updates received so far and re-enables both actions. **Plan another stay** clears the chat, draft, and plan and replays the greeting.
 
