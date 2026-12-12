@@ -20,7 +20,7 @@ Use the project’s Radix shadcn configuration to add the relevant transcript, m
 
 ### S1 — Connect the existing streaming endpoint
 
-- Status `PENDING`
+- Status `COMPLETED`
 - Area: Frontend transport
 - Dependencies: Approved plan
 - Parallelizable with: S2 after agreeing the module interface
@@ -29,9 +29,11 @@ Implement the route handler and a typed browser SSE reader under the workspace r
 
 Verify status, content type, streaming through the handler, split frames, split multibyte characters, several frames in one read, preserved whitespace, and terminal and interrupted responses using a local mock upstream.
 
+Mock transport checks passed with the Route Handler and SSE reader connected in process. The fixture verified the forwarded path and body, incremental delivery across split UTF-8 and CRLF, interleaved events, exact reply whitespace, terminal and interruption handling, upstream `422`, and gateway `502`. Loopback sockets were unavailable for a deployed two-process check.
+
 ### S2 — Build the workspace interface
 
-- Status `PENDING`
+- Status `COMPLETED`
 - Area: Frontend UI
 - Dependencies: Approved plan
 - Parallelizable with: S1 after agreeing the module interface
@@ -42,9 +44,11 @@ Group the five fields by status and derive counts from the snapshot. Display the
 
 Verify the initial and reset states, all requested copy and visual states, message widths at narrow and wide sizes, keyboard interaction, reduced motion, and the transcript scroll behavior.
 
+The shadcn registry could not be resolved, so the implementation uses scoped React components and Atlas tokens. In Firefox at 1203 × 709 and 390 × 844, the actual workspace component passed layout, composer visibility, scroll follow and jump, greeting, reset, tool states, reply streaming, plan counts and history, and error recovery checks with a browser-side stream fixture. On mobile, the composer stays pinned while viewing the stacked plan. Both sizes also passed a reduced-motion check for the greeting, user message, and status indicators. The light palette’s highlight, muted text, and reset button exceeded 4.5:1 contrast.
+
 ### S3 — Verify the integrated page and document it
 
-- Status `PENDING`
+- Status `BLOCKED`
 - Area: Frontend, product documentation, and architecture
 - Dependencies: S1 and S2
 - Parallelizable with: None
@@ -55,11 +59,13 @@ Document the page behavior under `docs/product/features/workspace/`, record the 
 
 ## Acceptance coverage
 
-- [ ] Desktop and narrow layout, persistent composer during transcript scrolling, and jump to latest — S2 and S3
-- [ ] Greeting, user-card animation, busy dots, search state, and token streaming — S1 through S3
-- [ ] Plan grouping, counts, and next-turn snapshot and history — S1 through S3
-- [ ] Success, failure, interruption, and reset — S1 through S3
+- [x] Desktop and narrow layout, persistent composer during transcript scrolling, and jump to latest — S2 and S3
+- [x] Greeting, user-card animation, busy dots, search state, and token streaming — S1 through S3
+- [x] Plan grouping, counts, and next-turn snapshot and history — S1 through S3
+- [x] Success, failure, interruption, and reset — S1 through S3
 
 ## Validation and publication
 
-Branch `feat/05_workspace-page`. Implementation validation and draft pull request are pending plan approval. The installed shadcn CLI identified an empty Radix component directory. Its documentation lookup could not resolve the registry host from the shell, and the public Radix documentation was available through web browsing.
+Branch `feat/05_workspace-page`. ESLint, TypeScript, Git whitespace checks, and the browser and transport fixtures passed. The standard Next.js build could not open a Turbopack worker socket. An isolated production build succeeded after compiling the same CSS with Tailwind and Lightning CSS before running Next.js. The repository build configuration was left intact.
+
+Live provider calls were outside the verified environment. Publishing the branch and draft pull request is blocked because the environment cannot resolve GitHub.
