@@ -1,0 +1,2 @@
+Graph nodes: Moved four node implementations out of `build_chat_graph()` into separate `nodes/` modules and moved shared turn state into `state.py`, leaving the graph builder responsible for node registration and routing.
+Reply language: Replaced the general language instruction with an explicit rule to follow the latest user message through tool calls, with an override when the user requests another language.

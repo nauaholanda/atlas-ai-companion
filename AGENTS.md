@@ -13,6 +13,13 @@ applicable AGENTS.md files along its directory hierarchy.
 More specific instructions take precedence over general
 instructions within their respective scopes.
 
+## Environment Files
+
+- Among dotenv files, read only files named `.env.example`.
+- Never read, search, print, or expose the contents of other dotenv files,
+  including `.env`, `.env.local`, and `*.env`. This applies to tools, commands,
+  scripts, and their output. Use `.env.example` for variable names and setup instructions.
+
 ## Development Workflow
 
 - For tasks that change code in `backend/` or `frontend/`, read and follow [workflow.md](workflow.md) before starting work. This applies to the whole task, including related documentation.
