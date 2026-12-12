@@ -13,6 +13,10 @@ type Tool = { kind: "tool"; id: string; name: string; finished: boolean };
 type Reply = { kind: "reply"; text: string };
 type Turn = { user: string; items: (Tool | Reply)[]; error?: string };
 
+function hasMoreBelow(scrollArea: HTMLDivElement) {
+  return scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop > 2;
+}
+
 function Greeting({ complete }: { complete: boolean }) {
   const [wordCount, setWordCount] = useState(1);
 
@@ -70,6 +74,7 @@ export default function WorkspaceView() {
   const composer = useRef<HTMLInputElement>(null);
   const activeRequest = useRef<AbortController | null>(null);
   const followLatest = useRef(true);
+  const lastScrollTop = useRef(0);
 
   useEffect(() => {
     const scrollArea = viewport.current;
@@ -77,8 +82,15 @@ export default function WorkspaceView() {
     if (!scrollArea || !content) return;
 
     const observer = new ResizeObserver(() => {
-      if (followLatest.current) scrollArea.scrollTop = scrollArea.scrollHeight;
-      setShowJump(scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop > 2);
+      // A user scroll can move the viewport before its scroll event is delivered.
+      if (scrollArea.scrollTop < lastScrollTop.current && hasMoreBelow(scrollArea)) {
+        followLatest.current = false;
+      }
+      if (followLatest.current) {
+        scrollArea.scrollTop = scrollArea.scrollHeight;
+        lastScrollTop.current = scrollArea.scrollTop;
+      }
+      setShowJump(hasMoreBelow(scrollArea));
     });
     observer.observe(scrollArea);
     observer.observe(content);
@@ -90,15 +102,20 @@ export default function WorkspaceView() {
   function readScrollPosition() {
     const scrollArea = viewport.current;
     if (!scrollArea) return;
-    const canScrollDown = scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop > 2;
-    followLatest.current = !canScrollDown;
-    setShowJump(canScrollDown);
+    const moreBelow = hasMoreBelow(scrollArea);
+    // A queued event from auto-scrolling can arrive after more tokens add height.
+    if (scrollArea.scrollTop !== lastScrollTop.current) {
+      followLatest.current = !moreBelow;
+      lastScrollTop.current = scrollArea.scrollTop;
+    }
+    setShowJump(!followLatest.current && moreBelow);
   }
 
   function jumpToLatest() {
     const scrollArea = viewport.current;
     if (!scrollArea) return;
     scrollArea.scrollTop = scrollArea.scrollHeight;
+    lastScrollTop.current = scrollArea.scrollTop;
     followLatest.current = true;
     setShowJump(false);
   }
