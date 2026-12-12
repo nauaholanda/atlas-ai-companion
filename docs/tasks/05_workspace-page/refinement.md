@@ -4,3 +4,4 @@ Desktop scrolling: changed long streamed replies from potentially scrolling the 
 Workspace outer padding: increased from 16px on all screens to 32px on desktop and 24px on mobile, with the composer aligned to the new inset.
 Streaming scroll: changed automatic following so delayed scroll events no longer stop the transcript from following new tokens, while scrolling up still preserves the reader’s position.
 Chat scrollbar: replaced the browser-default appearance with a thinner theme-colored thumb and transparent track.
+Destination label: replaced “place” with “destination” in the chat greeting and stay plan.

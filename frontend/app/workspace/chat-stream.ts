@@ -1,5 +1,5 @@
 export const planFields = {
-  destination: "Place",
+  destination: "Destination",
   experiences: "Experiences",
   period: "Period",
   transport: "Transport",

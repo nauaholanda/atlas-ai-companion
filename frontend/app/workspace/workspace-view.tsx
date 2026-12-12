@@ -6,7 +6,7 @@ import AssistantReply from "./assistant-reply";
 import { emptyPlan, streamChat, type ChatMessage } from "./chat-stream";
 import StayPlan from "./stay-plan";
 
-const greeting = "Hello! I am Atlas, I am here to help you plan the perfect stay, lets start with the place, what do you have in mind?";
+const greeting = "Hello! I am Atlas, I am here to help you plan the perfect stay, lets start with the destination, what do you have in mind?";
 const greetingWords = greeting.split(" ");
 
 type Tool = { kind: "tool"; id: string; name: string; finished: boolean };
