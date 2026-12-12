@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowDown, ArrowUp } from "lucide-react";
-import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { ArrowDown, ArrowUp, Globe, Wrench } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
+import { cn } from "@/lib/utils";
 import AssistantReply from "./assistant-reply";
 import { emptyPlan, streamChat, type ChatMessage } from "./chat-stream";
 import StayPlan from "./stay-plan";
@@ -47,17 +48,25 @@ function Dots({ className }: { className: string }) {
 
 function ToolActivity({ tool, isActive }: { tool: Tool; isActive: boolean }) {
   const search = tool.name === "search";
+  const Icon = search ? Globe : Wrench;
+  const running = isActive && !tool.finished;
+  let label: ReactNode;
+
   if (tool.finished) {
-    return <p className="workspace-message workspace-muted">{search ? "Searched on web for informations." : `Finished ${tool.name}.`}</p>;
-  }
-  if (!isActive) {
-    return <p className="workspace-message workspace-muted">{search ? "Web search interrupted." : `${tool.name} was interrupted.`}</p>;
+    label = search ? "Searched on web for informations." : `Finished ${tool.name}.`;
+  } else if (running) {
+    label = search ? <>Searching on <span className="workspace-highlight">web</span></> : `Running ${tool.name}`;
+  } else {
+    label = search ? "Web search interrupted." : `${tool.name} was interrupted.`;
   }
 
   return (
-    <p className="workspace-message">
-      {search ? <>Searching on <span className="workspace-highlight">web</span></> : `Running ${tool.name}`}
-      <Dots className="workspace-search-dots" />
+    <p className={cn("workspace-message workspace-tool", !running && "workspace-muted")}>
+      <Icon aria-hidden="true" />
+      <span>
+        {label}
+        {running && <Dots className="workspace-search-dots" />}
+      </span>
     </p>
   );
 }

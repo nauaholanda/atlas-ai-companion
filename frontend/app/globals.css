@@ -313,6 +313,19 @@
     color: var(--workspace-muted);
   }
 
+  .workspace-tool {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .workspace-tool > svg {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block-start: 0.25em;
+  }
+
   .workspace-search-dots {
     color: var(--workspace-highlight);
   }

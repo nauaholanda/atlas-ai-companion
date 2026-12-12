@@ -6,3 +6,4 @@ Streaming scroll: changed automatic following so delayed scroll events no longer
 Chat scrollbar: replaced the browser-default appearance with a thinner theme-colored thumb and transparent track.
 Destination label: replaced “place” with “destination” in the chat greeting and stay plan.
 Message spacing and width: increased the spacing between user and Atlas messages from 12px to 36px and allowed Atlas replies to use the full chat width.
+Tool status icons: added a globe before web search statuses and a wrench before other tool statuses.
