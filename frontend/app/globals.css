@@ -148,6 +148,7 @@
     --workspace-muted: color-mix(in srgb, var(--foreground) 82%, var(--background));
     --workspace-highlight: color-mix(in srgb, var(--accent) 53%, var(--foreground));
     --workspace-divider: color-mix(in srgb, var(--foreground) 30%, var(--background));
+    --workspace-plan-surface: color-mix(in srgb, var(--secondary) 17%, var(--background));
 
     display: grid;
     min-inline-size: 0;
@@ -328,6 +329,48 @@
     margin-block-start: 0.25em;
   }
 
+  .workspace-plan-update {
+    color: var(--workspace-muted);
+    font-size: 0.875rem;
+  }
+
+  .workspace-plan-update summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2rem;
+    border-radius: var(--radius-sm);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .workspace-plan-update summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .workspace-plan-update summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .workspace-plan-update summary svg {
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+
+  .workspace-plan-update[open] .workspace-plan-update-chevron {
+    rotate: 180deg;
+  }
+
+  .workspace-plan-update-fields {
+    margin-block-start: 0.25rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--workspace-plan-surface);
+    color: var(--foreground);
+  }
+
   .workspace-search-dots {
     color: var(--workspace-highlight);
   }
@@ -450,7 +493,7 @@
     min-block-size: 0;
     padding: 1rem;
     border-radius: var(--radius-xl);
-    background: color-mix(in srgb, var(--secondary) 17%, var(--background));
+    background: var(--workspace-plan-surface);
     overflow-wrap: anywhere;
   }
 

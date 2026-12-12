@@ -18,6 +18,7 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 - Leave 36px between messages from the user and Atlas at the default font size.
 - Show three sequentially bouncing dots above the composer while Atlas processes a turn, including during search and reply streaming.
 - Show “Searching on web...” for each active search, highlighting “web” and revealing the trailing dots in sequence. On completion, show “Searched on web for informations.” Track each call independently and show a small globe before the muted status text.
+- When Atlas streams a plan update, show a collapsed “Stay plan updated” row with regular-weight text, an edit icon, and an up arrow immediately after the user’s message, ahead of tool activity and the reply. Opening it shows only the fields updated in that turn, using the icons and status labels from **Your stay**. Show each updated value when present. Expanding the row pushes later chat content down while preserving the reader’s scroll position.
 - Follow new content while the reader is at the bottom. When the reader scrolls up and more content is below, preserve their position and provide an accessible down-arrow button to jump to the latest content.
 - Honor reduced-motion preferences and keep controls keyboard accessible.
 

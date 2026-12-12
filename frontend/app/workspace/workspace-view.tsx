@@ -3,7 +3,8 @@
 import { ArrowDown, ArrowUp, Globe, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import AssistantReply from "./assistant-reply";
-import { emptyPlan, streamChat, type ChatMessage } from "./chat-stream";
+import { emptyPlan, streamChat, type ChatMessage, type Plan } from "./chat-stream";
+import PlanUpdateActivity from "./plan-update-activity";
 import StayPlan from "./stay-plan";
 
 const greeting = "Hello! I am Atlas, I am here to help you plan the perfect stay, lets start with the destination, what do you have in mind?";
@@ -11,7 +12,7 @@ const greetingWords = greeting.split(" ");
 
 type Tool = { kind: "tool"; id: string; name: string; finished: boolean };
 type Reply = { kind: "reply"; text: string };
-type Turn = { user: string; items: (Tool | Reply)[]; error?: string };
+type Turn = { user: string; items: (Tool | Reply)[]; planChanges: Partial<Plan>; error?: string };
 
 function hasMoreBelow(scrollArea: HTMLDivElement) {
   return scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop > 2;
@@ -128,6 +129,18 @@ export default function WorkspaceView() {
     setShowJump(false);
   }
 
+  function updateScrollAfterPlanToggle() {
+    const scrollArea = viewport.current;
+    if (!scrollArea) return;
+
+    // The disclosure has already changed height. Keep the current offset and
+    // follow future tokens only if the reader is still at the bottom.
+    const moreBelow = hasMoreBelow(scrollArea);
+    lastScrollTop.current = scrollArea.scrollTop;
+    followLatest.current = !moreBelow;
+    setShowJump(moreBelow);
+  }
+
   function updateLastTurn(update: (turn: Turn) => Turn) {
     setTurns((current) => [...current.slice(0, -1), update(current[current.length - 1])]);
   }
@@ -149,7 +162,7 @@ export default function WorkspaceView() {
     activeRequest.current = request;
     setIsBusy(true);
     setDraft("");
-    setTurns((current) => [...current, { user, items: [] }]);
+    setTurns((current) => [...current, { user, items: [], planChanges: {} }]);
     jumpToLatest();
     composer.current?.focus({ preventScroll: true });
 
@@ -158,6 +171,10 @@ export default function WorkspaceView() {
         switch (event.type) {
           case "on_plan_update":
             setPlan((current) => ({ ...current, [event.field]: event.entry }));
+            updateLastTurn((turn) => ({
+              ...turn,
+              planChanges: { ...turn.planChanges, [event.field]: event.entry },
+            }));
             break;
           case "on_tool_start":
             updateLastTurn((turn) => ({
@@ -221,6 +238,12 @@ export default function WorkspaceView() {
               {turns.map((turn, index) => (
                 <div className="workspace-turn" key={index}>
                   <p className="workspace-message workspace-user-message"><span className="sr-only">You: </span>{turn.user}</p>
+                  {Object.keys(turn.planChanges).length > 0 && (
+                    <PlanUpdateActivity
+                      changes={turn.planChanges}
+                      onToggle={updateScrollAfterPlanToggle}
+                    />
+                  )}
                   {turn.items.map((item) => item.kind === "tool" ? (
                     <ToolActivity key={`tool-${item.id}`} tool={item} isActive={isBusy && index === turns.length - 1} />
                   ) : (

@@ -11,3 +11,4 @@ Tool status styling: reduced the type and icon size, tightened the gap, and swit
 Stay plan panel: replaced grouped status counts with a tinted Your stay panel, a decision progress bar, and individual fields with icons, statuses, and values.
 Reset planning: moved the text action from the bottom of the stay panel to an icon button labeled Reset planning beside the title.
 Workspace order: moved the stay plan from the right to the left on desktop and from below to above the chat on mobile.
+Streamed plan changes: added a collapsible activity row before tools and assistant replies, with changed field icons, values, and statuses. Opening the row keeps the reader’s scroll position.
