@@ -210,9 +210,20 @@ class ChatTests(unittest.IsolatedAsyncioTestCase):
             edits=edits(),
             replies=[[search_chunk(0)], [search_chunk(1, 2, 3)], [AIMessageChunk(content=answer)]],
         )
-        events = [decode_frame(frame) async for frame in self.run_turn(model)]
+        history = [
+            HumanMessage(content="Quero visitar Recife."),
+            AIMessage(content="O que você quer fazer em Recife?"),
+            HumanMessage(content="Can you check whether the museum is open?"),
+        ]
+        events = [decode_frame(frame) async for frame in self.run_turn(model, history)]
         self.assertEqual(self.queries, ["query 0", "query 1", "query 2"])
         self.assertEqual(model.tool_bindings, [True, True, False])
+        for messages in model.assistant_calls:
+            self.assertIn("Use the language of the latest user message", messages[0].content)
+            self.assertEqual(
+                next(message for message in reversed(messages) if isinstance(message, HumanMessage)),
+                history[-1],
+            )
         starts = [data for kind, data in events if kind == "on_tool_start"]
         ends = [data for kind, data in events if kind == "on_tool_end"]
         self.assertEqual(starts, ends)
