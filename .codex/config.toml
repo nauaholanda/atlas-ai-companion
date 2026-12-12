@@ -1,5 +1,8 @@
 default_permissions = "atlas-edit"
 
+[features]
+network_proxy = true
+
 [permissions.atlas-edit]
 extends = ":workspace"
 
@@ -12,3 +15,11 @@ glob_scan_max_depth = 4
 "**/.env.local" = "deny"
 "**/.env.*.local" = "deny"
 "**/.env.production" = "deny"
+
+[permissions.atlas-edit.network]
+enabled = true
+mode = "full"
+
+[permissions.atlas-edit.network.domains]
+"github.com" = "allow"
+"api.github.com" = "allow"
