@@ -169,12 +169,35 @@
   }
 
   .workspace-transcript {
+    --workspace-scrollbar-thumb: color-mix(in srgb, var(--foreground) 65%, var(--background));
+
     position: absolute;
     inset: 0;
     overflow-y: auto;
     overflow-anchor: none;
     overscroll-behavior-y: contain;
+    scrollbar-color: var(--workspace-scrollbar-thumb) transparent;
     scrollbar-gutter: stable;
+    scrollbar-width: thin;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .workspace-transcript::-webkit-scrollbar {
+      width: 0.5rem;
+      background: transparent;
+    }
+
+    .workspace-transcript::-webkit-scrollbar-thumb {
+      border-radius: var(--radius-lg);
+      background: var(--workspace-scrollbar-thumb);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .workspace-transcript {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
   }
 
   .workspace-messages,
