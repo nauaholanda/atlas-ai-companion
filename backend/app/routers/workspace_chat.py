@@ -7,7 +7,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.graph.state import CompiledStateGraph
 
 from app.dependencies import workspace_chat_graph_factory
-from app.graphs.workspace_chat.graph import ChatState
+from app.graphs.workspace_chat.state import ChatState
 from app.graphs.workspace_chat.streaming import stream_chat
 from app.schemas.workspace_chat import WorkspaceChatRequest
 

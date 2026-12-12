@@ -15,7 +15,8 @@ from langchain_core.tools import tool
 from pydantic import Field
 
 from app.dependencies import get_workspace_chat_graph, workspace_chat_graph_factory
-from app.graphs.workspace_chat.graph import ASSISTANT_TAG, build_chat_graph
+from app.graphs.workspace_chat.graph import build_chat_graph
+from app.graphs.workspace_chat.nodes.assistant import ASSISTANT_TAG
 from app.graphs.workspace_chat.plan_updates import PlanEdits, apply_plan_edits
 from app.graphs.workspace_chat.streaming import stream_chat
 from app.graphs.workspace_chat.tools.search import build_search_tool

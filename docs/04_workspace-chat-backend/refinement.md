@@ -1,0 +1,1 @@
+Graph nodes: Moved four node implementations out of `build_chat_graph()` into separate `nodes/` modules and moved shared turn state into `state.py`, leaving the graph builder responsible for node registration and routing.

@@ -2,7 +2,7 @@
 
 The workspace chat graph processes one travel-planning turn. It applies decisions from the latest user message, publishes the changed fields, and generates a reply using the updated plan. Plan events can reach the workspace while the assistant is still working.
 
-[Graph implementation](../../app/graphs/workspace_chat/graph.py) · [Architecture decision](../../../docs/decisions/workspace-chat-parallel-streaming.md)
+`graph.py` registers the nodes and wires their edges. The node implementations live under `nodes/`, with one module per node. [Graph wiring](../../app/graphs/workspace_chat/graph.py) · [Architecture decision](../../../docs/decisions/workspace-chat-parallel-streaming.md)
 
 ## Topology
 
@@ -21,7 +21,7 @@ flowchart TD
 
 ## State
 
-The endpoint initializes this state for every request. The compiled graph and model are reused in the backend process.
+The endpoint initializes this state for every request. The compiled graph and model are reused in the backend process. [State definition](../../app/graphs/workspace_chat/state.py)
 
 | Key | Type and initial value | Updates |
 | --- | --- | --- |

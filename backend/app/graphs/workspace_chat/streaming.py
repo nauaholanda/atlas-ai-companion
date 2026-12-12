@@ -6,7 +6,9 @@ from langchain_core.runnables.schema import StreamEvent
 from langgraph.graph.state import CompiledStateGraph
 from pydantic import BaseModel
 
-from app.graphs.workspace_chat.graph import ASSISTANT_TAG, PLAN_UPDATE_EVENT, ChatState
+from app.graphs.workspace_chat.nodes.assistant import ASSISTANT_TAG
+from app.graphs.workspace_chat.nodes.stream_plan_updates import PLAN_UPDATE_EVENT
+from app.graphs.workspace_chat.state import ChatState
 from app.graphs.workspace_chat.tools.search import SEARCH_TOOL_NAME
 from app.schemas.workspace_chat import AssistantChunk, PlanUpdate, ToolActivity
 

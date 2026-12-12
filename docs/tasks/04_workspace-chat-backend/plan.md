@@ -25,8 +25,14 @@ backend/
 │   └── graphs/
 │       └── workspace_chat/
 │           ├── graph.py
+│           ├── state.py
 │           ├── plan_updates.py
 │           ├── streaming.py
+│           ├── nodes/
+│           │   ├── update_plan.py
+│           │   ├── stream_plan_updates.py
+│           │   ├── assistant.py
+│           │   └── tools.py
 │           ├── data/
 │           │   └── brazilian_cities.json
 │           └── tools/
@@ -39,7 +45,7 @@ backend/
 
 - `main.py` registers the workspace chat router alongside the health route. `routers/workspace_chat.py` validates the request, gets the graph through FastAPI dependency injection, and starts the SSE response.
 - `schemas/plan.py` owns reusable plan fields and statuses. `schemas/workspace_chat.py` owns the chat request and public event payload models.
-- `graphs/workspace_chat/graph.py` owns graph state, node routing, and the per-turn search limit. `plan_updates.py` extracts, validates, and formats plan changes using the city lookup in `data/`. `tools/search.py` configures Tavily and prepares results for the assistant. `streaming.py` maps graph events to SSE and emits `done` after successful graph completion.
+- `graphs/workspace_chat/graph.py` registers nodes and wires their edges. `state.py` defines the shared turn state, and `nodes/` contains the four node implementations. The tools node enforces the per-turn search limit. `plan_updates.py` extracts, validates, and formats plan changes using the city lookup in `data/`. `tools/search.py` configures Tavily and prepares results for the assistant. `streaming.py` maps graph events to SSE and emits `done` after successful graph completion.
 - `backend/docs/workspace_chat.md` documents the endpoint and graph. The backend guide links to the shared HTTP contract in `docs/contracts/workspace_chat.md` and the existing SSE contract.
 
 ### Model initialization
