@@ -162,6 +162,8 @@ uv run fastapi dev
 
 Send a GET request to http://127.0.0.1:8000/health to check the backend. It returns `{"status":"ok"}`.
 
+Open `/workspace` in the frontend to use the [planning workspace](docs/product/features/workspace/page.md). Set `OPENAI_API_KEY` and `TAVILY_API_KEY` on the backend process for live chat. The Next.js server uses `http://127.0.0.1:8000` for chat by default. If FastAPI runs at another address, set `ATLAS_BACKEND_URL` in `frontend/.env` or in the Next.js server environment. See [frontend/.env.example](frontend/.env.example).
+
 ## Project Status
 
 Atlas is currently under development. The initial focus is on establishing the application architecture and implementing the core planning experience.
