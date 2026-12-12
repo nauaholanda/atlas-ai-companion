@@ -205,7 +205,11 @@ class ChatTests(unittest.IsolatedAsyncioTestCase):
                 for index in indices
             ])
 
-        answer = "It is open.\n\nInformation sources\n- [Museum](https://example.org/museum)"
+        answer = (
+            "It is open.\n\n## Information sources\n"
+            "- [Museum](https://example.org/museum)\n\n"
+            "Which day would you like to visit?"
+        )
         model = ScriptedModel(
             edits=edits(),
             replies=[[search_chunk(0)], [search_chunk(1, 2, 3)], [AIMessageChunk(content=answer)]],
@@ -220,6 +224,8 @@ class ChatTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(model.tool_bindings, [True, True, False])
         for messages in model.assistant_calls:
             self.assertIn("Use the language of the latest user message", messages[0].content)
+            self.assertIn("Write replies in Markdown", messages[0].content)
+            self.assertIn("after any sources", messages[0].content)
             self.assertEqual(
                 next(message for message in reversed(messages) if isinstance(message, HumanMessage)),
                 history[-1],
