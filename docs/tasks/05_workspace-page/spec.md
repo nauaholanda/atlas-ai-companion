@@ -6,7 +6,7 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 
 ## Layout
 
-- On desktop, give chat the left three quarters and the plan the right quarter, separated by a subtle divider.
+- On desktop, give chat the left three quarters and the plan the right quarter. Distinguish the plan with its own tinted panel.
 - On narrow screens, stack the plan below chat and keep the composer visible while the transcript scrolls. Keep the plan and reset action reachable without horizontal scrolling.
 - Allow Atlas messages to use the full chat width. Limit user messages to two thirds of the chat area on desktop and allow wider user bubbles on narrow screens.
 
@@ -23,9 +23,9 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 
 ## Stay plan
 
-- Show “Your stay plan” at regular weight with “plan” highlighted. Begin with all five fields unset.
-- Show all three groups with their counts out of five. Use the highlight color for “Decided”, the primary text color for “Exploring”, and the secondary text color for “To be decided”. Group fields by `DECIDED`, `EXPLORING`, and `TBD` respectively.
-- Display the fields as Destination, Experiences, Period, Transport, and Budget. For decided and exploring fields, show each name in primary text and its value in secondary text. For unset fields, show only the names in primary text, with commas between items and “and” before the last item.
+- Show “Your stay” on a softly rounded, tinted panel. Begin with all five fields unset.
+- Show the number of decisions made out of five and a progress bar based on the number of `DECIDED` fields.
+- Give Destination, Period, Budget, Experiences, and Transport their own rows with an icon and a status. Display `DECIDED`, `EXPLORING`, and `TBD` as “Decided”, “Exploring”, and “Not decided”. Show the value beneath the status when a decided or exploring field has a value.
 - Place “Plan another stay” at the bottom of the plan panel, using the secondary action color and contrasting light text. Disable it only during a user turn. Activating it clears the draft, transcript, and plan and replays the greeting.
 
 ## API behavior and scope
@@ -38,5 +38,5 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 
 - At wide and narrow viewport sizes, chat and plan follow the specified layout, the composer stays visible during transcript scrolling, and the jump button returns to the latest message.
 - The greeting, user message animation, busy dots, search states, and token-by-token reply follow the specified behavior and copy.
-- Streamed plan changes update values and counts for all three groups, and the next turn sends the revised snapshot and chronological history.
+- Streamed plan changes update each row’s status and value and the decision progress, and the next turn sends the revised snapshot and chronological history.
 - Successful, failed, and interrupted turns restore sending and reset. Reset returns the workspace to the initial chat and plan.
