@@ -47,7 +47,7 @@ The specification defines what must be implemented, while the plan defines how i
 
 These files must be maintained throughout the task lifecycle and provide traceability between the original requirements, technical decisions, and final implementation.
 
-Record approved refinements in `docs/<task-name>/refinement.md` using the same numbered task name.
+Record approved refinements in `docs/tasks/<task-name>/refinement.md` alongside the specification and plan.
 
 ## Phase 1 — Specification
 
@@ -388,7 +388,7 @@ An adjustment presented for review is approved when the developer confirms that 
 
 For each approved adjustment, the agent must:
 
-1. Append one line to `docs/<task-name>/refinement.md`, creating the file on the first approved adjustment. Use the format `<short-name>: <change-summary-with-before-and-after>`.
+1. Append one line to `docs/tasks/<task-name>/refinement.md`, creating the file on the first approved adjustment. Use the format `<short-name>: <change-summary-with-before-and-after>`.
 2. Review the documentation for anything affected by the adjustment and update it where needed.
 3. Make one atomic commit containing the adjustment's code changes, its new refinement entry, and any related documentation updates. Push the commit to the task branch.
 4. Check the draft pull request title and description and update them if the adjustment affects either.
