@@ -302,6 +302,8 @@ Ensure that relevant project knowledge remains accurate, consistent, and accessi
 
 The agent must review the completed implementation, specification, plan, and technical decisions to identify documentation that must be created or updated.
 
+The agent must document every significant addition introduced by the implementation, including application pages, API endpoints, AI graphs, and other components of comparable importance. Create or update the relevant project documentation to explain each addition's purpose and behavior and, where applicable, how to use it.
+
 Documentation must reflect the implementation presented for refinement.
 
 Depending on the task, the agent must review and update:
