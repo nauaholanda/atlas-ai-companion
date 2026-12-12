@@ -8,13 +8,14 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 
 - On desktop, give chat the left three quarters and the plan the right quarter, separated by a subtle divider.
 - On narrow screens, stack the plan below chat and keep the composer visible while the transcript scrolls. Keep the plan and reset action reachable without horizontal scrolling.
-- Limit message width to two thirds of the chat area on desktop. Allow wider bubbles on narrow screens while preserving alignment and readable wrapping.
+- Allow Atlas messages to use the full chat width. Limit user messages to two thirds of the chat area on desktop and allow wider user bubbles on narrow screens.
 
 ## Chat
 
 - On entry and after reset, reveal this greeting word by word: “Hello! I am Atlas, I am here to help you plan the perfect stay, lets start with the destination, what do you have in mind?”
 - Keep the warm ivory composer below the transcript. Use “Send a message to Atlas” as the placeholder and a right-aligned, accessible up-arrow button to send. Prevent blank submissions and disable sending while Atlas is processing a turn.
 - Animate each new user message into a right-aligned primary-color card. Render assistant text left-aligned on the page background and append each streamed token in order, preserving whitespace.
+- Leave 36px between messages from the user and Atlas at the default font size.
 - Show three sequentially bouncing dots above the composer while Atlas processes a turn, including during search and reply streaming.
 - Show “Searching on web...” for each active search, highlighting “web” and revealing the trailing dots in sequence. On completion, show “Searched on web for informations.” in the secondary text color. Track each call independently.
 - Follow new content while the reader is at the bottom. When the reader scrolls up and more content is below, preserve their position and provide an accessible down-arrow button to jump to the latest content.

@@ -204,17 +204,24 @@
   .workspace-turn {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
   }
 
   .workspace-messages {
+    --workspace-speaker-gap: 2.25rem;
+    --workspace-turn-gap: 0.75rem;
+
+    gap: var(--workspace-speaker-gap);
     padding-block: 1.5rem 0.5rem;
     padding-inline-end: 0.25rem;
   }
 
+  .workspace-turn {
+    gap: var(--workspace-turn-gap);
+  }
+
   .workspace-message {
     inline-size: fit-content;
-    max-inline-size: 88%;
+    max-inline-size: 100%;
     font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
     line-height: 1.5;
     white-space: pre-wrap;
@@ -223,11 +230,16 @@
 
   .workspace-user-message {
     align-self: flex-end;
+    max-inline-size: 88%;
     padding: 0.625rem 0.875rem;
     border-radius: var(--radius-xl);
     background: var(--primary);
     color: var(--primary-foreground);
     animation: workspace-message-in 180ms ease-out both;
+  }
+
+  .workspace-user-message + .workspace-message {
+    margin-block-start: calc(var(--workspace-speaker-gap) - var(--workspace-turn-gap));
   }
 
   .workspace-markdown {
@@ -526,7 +538,7 @@
       padding-inline-end: clamp(1rem, 2vw, 1.5rem);
     }
 
-    .workspace-message {
+    .workspace-user-message {
       max-inline-size: calc(100% * 2 / 3);
     }
 
