@@ -26,7 +26,7 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 - Show “Your stay” on a softly rounded, tinted panel. Begin with all five fields unset.
 - Show the number of decisions made out of five and a progress bar based on the number of `DECIDED` fields.
 - Give Destination, Period, Budget, Experiences, and Transport their own rows with an icon and a status. Display `DECIDED`, `EXPLORING`, and `TBD` as “Decided”, “Exploring”, and “Not decided”. Show the value beneath the status when a decided or exploring field has a value.
-- Place “Plan another stay” at the bottom of the plan panel, using the secondary action color and contrasting light text. Disable it only during a user turn. Activating it clears the draft, transcript, and plan and replays the greeting.
+- Place an icon button labeled “Reset planning” opposite “Your stay” in the plan header. Disable it only during a user turn. Activating it clears the draft, transcript, and plan and replays the greeting.
 
 ## API behavior and scope
 

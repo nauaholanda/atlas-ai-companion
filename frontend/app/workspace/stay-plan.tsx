@@ -1,4 +1,4 @@
-import { CalendarDays, Compass, MapPin, TrainFront, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarDays, Compass, MapPin, RotateCcw, TrainFront, Wallet, type LucideIcon } from "lucide-react";
 import { planFields, type Plan, type PlanField } from "./chat-stream";
 
 const fields = [
@@ -29,7 +29,19 @@ export default function StayPlan({
   return (
     <aside className="workspace-plan" aria-labelledby="stay-plan-title">
       <div className="workspace-plan-summary">
-        <h2 id="stay-plan-title">Your stay</h2>
+        <div className="workspace-plan-heading">
+          <h2 id="stay-plan-title">Your stay</h2>
+          <button
+            className="workspace-button workspace-reset"
+            type="button"
+            aria-label="Reset planning"
+            title="Reset planning"
+            disabled={isBusy}
+            onClick={onReset}
+          >
+            <RotateCcw aria-hidden="true" />
+          </button>
+        </div>
         <p aria-live="polite">{decisionsMade} of {fields.length} decisions made</p>
         <progress className="workspace-plan-progress" aria-label="Stay decisions made" value={decisionsMade} max={fields.length} />
       </div>
@@ -50,9 +62,6 @@ export default function StayPlan({
           );
         })}
       </dl>
-      <button className="workspace-button workspace-reset" type="button" disabled={isBusy} onClick={onReset}>
-        Plan another stay
-      </button>
     </aside>
   );
 }

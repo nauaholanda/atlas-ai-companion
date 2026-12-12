@@ -148,7 +148,6 @@
     --workspace-muted: color-mix(in srgb, var(--foreground) 82%, var(--background));
     --workspace-highlight: color-mix(in srgb, var(--accent) 53%, var(--foreground));
     --workspace-divider: color-mix(in srgb, var(--foreground) 30%, var(--background));
-    --workspace-secondary-action: color-mix(in srgb, var(--secondary) 68%, var(--secondary-foreground));
 
     display: grid;
     min-inline-size: 0;
@@ -461,6 +460,13 @@
     gap: 0.5rem;
   }
 
+  .workspace-plan-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
   .workspace-plan h2 {
     font-size: 1.25rem;
     font-weight: 500;
@@ -540,9 +546,12 @@
 
   .workspace-reset {
     flex: none;
-    margin-block-start: auto;
-    padding: 0.5rem 0.75rem;
-    background: var(--workspace-secondary-action);
+    background: transparent;
+    color: var(--primary);
+  }
+
+  .workspace-reset:enabled:hover {
+    background: var(--surface);
   }
 
   @media (width < 52rem) {

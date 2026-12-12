@@ -6,6 +6,6 @@ The desktop workspace gives chat three quarters of the width and the stay plan o
 
 Atlas shows when it is working, displays web search progress, and formats its answer as Markdown as text arrives. The **Your stay** panel shows decision progress out of five and gives each field its own status and current value. The [plan status rules](./status-rules.md) describe when a field changes status.
 
-Sending and **Plan another stay** are disabled during an active turn. If Atlas cannot finish, the workspace keeps the chat and plan updates received so far and re-enables both actions. **Plan another stay** clears the chat, draft, and plan and replays the greeting.
+Sending and **Reset planning** are disabled during an active turn. If Atlas cannot finish, the workspace keeps the chat and plan updates received so far and re-enables both actions. The reset icon in the **Your stay** header clears the chat, draft, and plan and replays the greeting.
 
 The frontend forwards the current conversation and plan to the [workspace chat endpoint](../../../contracts/workspace_chat.md) and consumes the [streaming events](../../../contracts/events_streaming.md).

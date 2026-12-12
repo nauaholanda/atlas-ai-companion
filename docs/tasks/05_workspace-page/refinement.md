@@ -9,3 +9,4 @@ Message spacing and width: increased the spacing between user and Atlas messages
 Tool status icons: added a globe before web search statuses and a wrench before other tool statuses.
 Tool status styling: reduced the type and icon size, tightened the gap, and switched tool status text to a muted color.
 Stay plan panel: replaced grouped status counts with a tinted Your stay panel, a decision progress bar, and individual fields with icons, statuses, and values.
+Reset planning: moved the text action from the bottom of the stay panel to an icon button labeled Reset planning beside the title.
