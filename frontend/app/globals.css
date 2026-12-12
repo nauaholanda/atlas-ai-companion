@@ -159,7 +159,8 @@
   }
 
   .workspace-transcript {
-    block-size: 100%;
+    position: absolute;
+    inset: 0;
     overflow-y: auto;
     overscroll-behavior-y: contain;
     scrollbar-gutter: stable;
@@ -461,8 +462,10 @@
   }
 
   @media (min-width: 52rem) {
+    html:has(.workspace),
     body:has(> main > .workspace) {
       block-size: 100dvh;
+      overflow: hidden;
     }
 
     main:has(> .workspace) {
@@ -473,6 +476,7 @@
       flex: 1;
       min-block-size: 0;
       grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
       margin-block-start: 1.5rem;
     }
 
