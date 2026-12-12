@@ -15,7 +15,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="flex min-h-svh flex-col p-4">
+      <body className="flex min-h-svh flex-col">
         <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
             <span className="text-2xl font-bold">ATLAS.</span>

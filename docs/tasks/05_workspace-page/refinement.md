@@ -1,3 +1,4 @@
 Assistant Markdown: changed replies from raw Markdown in the transcript to styled Markdown during streaming and added formatting guidance to the assistant prompt.
 Follow-up question: changed the assistant prompt from asking for clarification when needed to ending every reply with a question about the current topic or next open plan field, after any sources.
 Desktop scrolling: changed long streamed replies from potentially scrolling the whole page to scrolling within the transcript with the composer and header visible.
+Workspace outer padding: increased from 16px on all screens to 32px on desktop and 24px on mobile, with the composer aligned to the new inset.

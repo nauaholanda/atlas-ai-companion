@@ -125,6 +125,8 @@
 
   body {
     @apply bg-background text-foreground;
+    --app-shell-padding: 1rem;
+    padding: var(--app-shell-padding);
   }
 
   html {
@@ -133,6 +135,15 @@
 }
 
 @layer components {
+  body:has(> main > .workspace) {
+    --app-shell-padding: 1.5rem;
+    block-size: 100dvh;
+  }
+
+  main:has(> .workspace) {
+    min-block-size: 0;
+  }
+
   .workspace {
     --workspace-muted: color-mix(in srgb, var(--foreground) 82%, var(--background));
     --workspace-highlight: color-mix(in srgb, var(--accent) 53%, var(--foreground));
@@ -149,7 +160,6 @@
     flex-direction: column;
     min-inline-size: 0;
     min-block-size: 0;
-    block-size: max(18rem, calc(100dvh - 6rem));
   }
 
   .workspace-transcript-frame {
@@ -438,25 +448,33 @@
 
   @media (width < 52rem) {
     .workspace {
-      --workspace-composer-bottom: max(1rem, env(safe-area-inset-bottom));
-      padding-block-end: calc(4rem + var(--workspace-composer-bottom));
+      --workspace-composer-bottom: max(var(--app-shell-padding), env(safe-area-inset-bottom));
+      display: block;
+      flex: 1;
+      min-block-size: 0;
     }
 
     .workspace-chat {
-      padding-block-end: calc(3.25rem + var(--workspace-composer-bottom) - 1rem);
+      block-size: 100%;
+      min-block-size: 18rem;
+      padding-block-end: calc(3.25rem + var(--workspace-composer-bottom) - var(--app-shell-padding));
+    }
+
+    .workspace-plan {
+      padding-block-end: calc(4rem + var(--workspace-composer-bottom));
     }
 
     .workspace-composer {
       position: fixed;
       z-index: 1;
-      inset-inline: 1rem;
+      inset-inline: var(--app-shell-padding);
       inset-block-end: var(--workspace-composer-bottom);
     }
 
     .workspace-busy {
       position: fixed;
       z-index: 1;
-      inset-inline-start: 1rem;
+      inset-inline-start: var(--app-shell-padding);
       inset-block-end: calc(3.25rem + var(--workspace-composer-bottom));
     }
   }
@@ -468,8 +486,8 @@
       overflow: hidden;
     }
 
-    main:has(> .workspace) {
-      min-block-size: 0;
+    body:has(> main > .workspace) {
+      --app-shell-padding: 2rem;
     }
 
     .workspace {
@@ -481,7 +499,6 @@
     }
 
     .workspace-chat {
-      block-size: auto;
       padding-inline-end: clamp(1rem, 2vw, 1.5rem);
     }
 
