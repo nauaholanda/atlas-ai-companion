@@ -2,7 +2,6 @@
 
 import { ArrowDown, ArrowUp, Globe, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
-import { cn } from "@/lib/utils";
 import AssistantReply from "./assistant-reply";
 import { emptyPlan, streamChat, type ChatMessage } from "./chat-stream";
 import StayPlan from "./stay-plan";
@@ -61,7 +60,7 @@ function ToolActivity({ tool, isActive }: { tool: Tool; isActive: boolean }) {
   }
 
   return (
-    <p className={cn("workspace-message workspace-tool", !running && "workspace-muted")}>
+    <p className="workspace-message workspace-tool">
       <Icon aria-hidden="true" />
       <span>
         {label}

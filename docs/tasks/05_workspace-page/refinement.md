@@ -7,3 +7,4 @@ Chat scrollbar: replaced the browser-default appearance with a thinner theme-col
 Destination label: replaced “place” with “destination” in the chat greeting and stay plan.
 Message spacing and width: increased the spacing between user and Atlas messages from 12px to 36px and allowed Atlas replies to use the full chat width.
 Tool status icons: added a globe before web search statuses and a wrench before other tool statuses.
+Tool status styling: reduced the type and icon size, tightened the gap, and switched tool status text to a muted color.

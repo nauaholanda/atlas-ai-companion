@@ -17,7 +17,7 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 - Animate each new user message into a right-aligned primary-color card. Render assistant text left-aligned on the page background and append each streamed token in order, preserving whitespace.
 - Leave 36px between messages from the user and Atlas at the default font size.
 - Show three sequentially bouncing dots above the composer while Atlas processes a turn, including during search and reply streaming.
-- Show “Searching on web...” for each active search, highlighting “web” and revealing the trailing dots in sequence. On completion, show “Searched on web for informations.” in the secondary text color. Track each call independently and show a globe before its status text.
+- Show “Searching on web...” for each active search, highlighting “web” and revealing the trailing dots in sequence. On completion, show “Searched on web for informations.” Track each call independently and show a small globe before the muted status text.
 - Follow new content while the reader is at the bottom. When the reader scrolls up and more content is below, preserve their position and provide an accessible down-arrow button to jump to the latest content.
 - Honor reduced-motion preferences and keep controls keyboard accessible.
 
