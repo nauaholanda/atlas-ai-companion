@@ -2,7 +2,7 @@
 
 Open `/workspace` through **Plan your next stay** on the home page. Atlas greets the traveler and asks where they want to stay. The workspace keeps one conversation and plan in memory for the current page visit.
 
-The desktop workspace gives chat three quarters of the width and the stay plan one quarter, with 32px of outer padding at the default font size. On narrow screens, the workspace uses 24px of padding, the plan sits below chat, and the composer stays pinned to the viewport while the traveler reads either section. Messages scroll within the chat panel. A down arrow returns the reader to the latest message after they scroll up.
+The desktop workspace gives the stay plan the left quarter and chat the right three quarters, with 32px of outer padding at the default font size. On narrow screens, the workspace uses 24px of padding, the plan sits above chat, and the composer stays pinned to the viewport while the traveler reads either section. Messages scroll within the chat panel. A down arrow returns the reader to the latest message after they scroll up.
 
 Atlas shows when it is working, displays web search progress, and formats its answer as Markdown as text arrives. The **Your stay** panel shows decision progress out of five and gives each field its own status and current value. The [plan status rules](./status-rules.md) describe when a field changes status.
 

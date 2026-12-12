@@ -6,8 +6,8 @@ Replace the `/workspace` placeholder with a travel-planning conversation and a l
 
 ## Layout
 
-- On desktop, give chat the left three quarters and the plan the right quarter. Distinguish the plan with its own tinted panel.
-- On narrow screens, stack the plan below chat and keep the composer visible while the transcript scrolls. Keep the plan and reset action reachable without horizontal scrolling.
+- On desktop, give the plan the left quarter and chat the right three quarters. Distinguish the plan with its own tinted panel.
+- On narrow screens, stack the plan above chat and keep the composer visible while the transcript scrolls. Keep the plan and reset action reachable without horizontal scrolling.
 - Allow Atlas messages to use the full chat width. Limit user messages to two thirds of the chat area on desktop and allow wider user bubbles on narrow screens.
 
 ## Chat

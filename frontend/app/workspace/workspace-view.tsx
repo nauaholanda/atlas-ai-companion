@@ -211,8 +211,9 @@ export default function WorkspaceView() {
 
   return (
     <div className="workspace">
+      <h1 id="atlas-chat-title" className="sr-only">Chat with Atlas</h1>
+      <StayPlan plan={plan} isBusy={isBusy} onReset={reset} />
       <section className="workspace-chat" aria-labelledby="atlas-chat-title">
-        <h1 id="atlas-chat-title" className="sr-only">Chat with Atlas</h1>
         <div className="workspace-transcript-frame">
           <div className="workspace-transcript" ref={viewport} tabIndex={0} aria-label="Chat messages" role="region" onScroll={readScrollPosition}>
             <div className="workspace-messages" ref={transcript} role="log" aria-busy={isBusy}>
@@ -250,7 +251,6 @@ export default function WorkspaceView() {
           </button>
         </form>
       </section>
-      <StayPlan plan={plan} isBusy={isBusy} onReset={reset} />
     </div>
   );
 }
